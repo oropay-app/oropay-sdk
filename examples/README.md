@@ -1,0 +1,59 @@
+# OroPay — примеры интеграции / integration examples
+
+[Русский](#русский) · [English](#english)
+
+## Русский
+
+Примеры принимают крипту через [OroPay Merchant API](https://oropay.app/merchant). Каждый запускается за 10 минут и по умолчанию работает в **тестовом режиме** — без настоящих денег.
+
+| Папка | Что это | Стек |
+|---|---|---|
+| [`aiogram3-shop`](aiogram3-shop) | Telegram-бот принимает крипту: `/buy` → оплата → заказ подтверждён | Python 3.9+, aiogram 3, aiohttp |
+| [`grammy-shop`](grammy-shop) | Тот же бот | Node.js 20.6+, grammY, TypeScript |
+| [`express-checkout`](express-checkout) | Сайт: кнопка «Оплатить» → страница оплаты OroPay → возврат на сайт; вебхук отмечает заказ | Node.js 20.6+, Express |
+| [`php`](php) | `create-invoice.php` + `webhook.php` с проверкой подписи | PHP 7.4+, curl |
+
+### Общее для всех
+
+1. Бот OroPay → «Магазин» → создать приложение → **ключ API** (`cxc_…`) и **секрет вебхука**. Оба показываются один раз; храните их только на сервере.
+2. `OROPAY_TEST_MODE=1` (по умолчанию) — тестовые счета: оплачиваются кнопкой «Оплатить (тест)» на странице оплаты, вебхук приходит с `"test": true`. `0` — настоящие платежи.
+3. Вебхук OroPay шлёт только на публичный `https://` адрес (не `localhost`). Для разработки поднимите туннель — `cloudflared tunnel --url http://localhost:8080` или `ngrok http 8080` — и укажите его в `PUBLIC_URL`. Без туннеля примеры узнают об оплате запросом статуса счёта.
+4. Одно событие может прийти дважды — примеры выдают заказ один раз (по коду счёта).
+
+### Проверить свой обработчик вебхука локально
+
+Подпись — HMAC-SHA256 от `метка + "\n" + тело` секретом вебхука. Отправить себе подписанный `invoice.paid`:
+
+```bash
+SECRET='секрет-вебхука'
+BODY='{"event":"invoice.paid","invoice":{"code":"PRtest000001","status":"PAID","orderId":"tg123456789-1","test":true}}'
+TS=$(($(date +%s) * 1000))
+SIG=$(printf '%s\n%s' "$TS" "$BODY" | openssl dgst -sha256 -hmac "$SECRET" -hex | sed 's/^.*= //')
+curl -i http://localhost:8080/oropay/webhook -H 'Content-Type: application/json' \
+  -H "x-cxc-timestamp: $TS" -H "x-cxc-signature: $SIG" -d "$BODY"
+```
+
+Ожидается `200`; с другим секретом или изменённым телом — `401`. В кабинете магазина есть и кнопка «Отправить тестовый вебхук» (событие `test`).
+
+### Библиотеки
+
+В `examples.zip` библиотеки уже приложены: `oropay.py` лежит рядом с `bot.py`, а Node-примеры ставят `oropay` из `oropay-0.2.0.tgz` в корне архива. Когда пакеты появятся в npm и PyPI — `npm i oropay` / `pip install oropay`.
+
+---
+
+## English
+
+Examples of accepting crypto with the [OroPay Merchant API](https://oropay.app/merchant). Each runs in 10 minutes and defaults to **test mode** — no real money.
+
+| Folder | What | Stack |
+|---|---|---|
+| [`aiogram3-shop`](aiogram3-shop) | Telegram bot that takes crypto: `/buy` → pay → order confirmed | Python 3.9+, aiogram 3, aiohttp |
+| [`grammy-shop`](grammy-shop) | The same bot | Node.js 20.6+, grammY, TypeScript |
+| [`express-checkout`](express-checkout) | Website: "Pay" → OroPay checkout → back to the site; webhook marks the order paid | Node.js 20.6+, Express |
+| [`php`](php) | `create-invoice.php` + `webhook.php` with signature verification | PHP 7.4+, curl |
+
+Common steps: create an app in the OroPay bot ("Shop") to get an **API key** and a **webhook secret**; keep `OROPAY_TEST_MODE=1` while testing (pay with "Pay (test)" on the checkout page; webhooks carry `"test": true`), `0` to go live. Webhooks are only sent to public `https://` URLs — use a tunnel (`cloudflared tunnel --url http://localhost:8080`, `ngrok http 8080`) and set `PUBLIC_URL`; without it the examples poll the invoice status. Events may be redelivered — every example delivers once per invoice code.
+
+To test your webhook handler locally, sign a fake `invoice.paid` with the `openssl` snippet above (signature = HMAC-SHA256 of `timestamp + "\n" + body` with the webhook secret); expect `200`, and `401` with a wrong secret or a modified body.
+
+`examples.zip` already contains the libraries: `oropay.py` next to `bot.py`, and the Node examples install `oropay` from `oropay-0.2.0.tgz` at the archive root. Once published: `npm i oropay` / `pip install oropay`.

@@ -1,0 +1,57 @@
+{
+  "name": "oropay",
+  "version": "0.2.0",
+  "description": "Accept crypto in a Telegram bot or on a website with the OroPay Merchant API: invoices, signed webhooks, subscriptions, payouts. Zero dependencies.",
+  "license": "MIT",
+  "bugs": { "email": "support@oropay.app" },
+  "author": "OroPay (https://oropay.app)",
+  "homepage": "https://oropay.app/merchant/en",
+  "keywords": [
+    "oropay",
+    "crypto",
+    "payments",
+    "payment-gateway",
+    "telegram",
+    "telegram-bot",
+    "usdt",
+    "ton",
+    "invoice",
+    "webhook",
+    "merchant"
+  ],
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/client.test.mjs test/webhook.test.mjs test/cjs.test.cjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}

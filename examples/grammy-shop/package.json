@@ -1,0 +1,23 @@
+{
+  "name": "oropay-grammy-shop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Telegram bot that takes crypto for physical goods and services via OroPay (grammY + TypeScript)",
+  "type": "module",
+  "scripts": {
+    "start": "tsx --env-file=.env src/bot.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "grammy": "^1.30.0",
+    "oropay": "file:../../js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=20.6"
+  }
+}

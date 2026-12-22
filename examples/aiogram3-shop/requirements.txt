@@ -1,0 +1,4 @@
+aiogram>=3.4,<4
+# oropay — когда пакет появится в PyPI, раскомментируйте строку ниже и удалите oropay.py.
+# oropay — once the package is on PyPI, uncomment the line below and delete oropay.py.
+# oropay>=0.1.0

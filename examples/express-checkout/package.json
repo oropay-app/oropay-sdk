@@ -1,0 +1,17 @@
+{
+  "name": "oropay-express-checkout",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website checkout with OroPay: redirect to the hosted payment page, signed webhook, order status",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env server.mjs"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "oropay": "file:../../js"
+  },
+  "engines": {
+    "node": ">=20.6"
+  }
+}
