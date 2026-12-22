@@ -29,7 +29,7 @@ No npm? Download a single file and put it next to your code:
      amount: "5.00",            // order amount, as a string
      currency: "USD",           // USD, EUR, RUB, UAH
      orderId: "order-1001",     // your order number = idempotency key
-     description: "E-book",
+     description: "T-shirt, size M",
      test: true,                // test invoice, no real money
    });
 

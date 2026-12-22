@@ -25,7 +25,7 @@ No pip? Download the single file [`oropay.py`](https://oropay.app/merchant/sdk/o
 
    oropay = OroPay(api_key=os.environ["OROPAY_API_KEY"])
    invoice = oropay.create_invoice("5.00", currency="USD", order_id="order-1001",
-                                   description="E-book", test=True)
+                                   description="T-shirt, size M", test=True)
    # Bot: a button to invoice["payUrl"]; website: redirect to invoice["checkoutUrl"].
    ```
 

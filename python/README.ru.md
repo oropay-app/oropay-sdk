@@ -27,7 +27,7 @@ pip install oropay
        "5.00",                         # сумма заказа, строкой
        currency="USD",                 # USD, EUR, RUB, UAH
        order_id="order-1001",          # ваш номер заказа = ключ идемпотентности
-       description="Электронная книга",
+       description="Футболка, размер M",
        test=True,                      # тестовый счёт, без настоящих денег
    )
    # Бот: кнопка на invoice["payUrl"] (оплата в Telegram).

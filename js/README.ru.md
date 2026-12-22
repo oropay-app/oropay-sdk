@@ -28,7 +28,7 @@ npm i oropay
      amount: "5.00",              // сумма заказа, строкой
      currency: "USD",             // USD, EUR, RUB, UAH
      orderId: "order-1001",       // ваш номер заказа = ключ идемпотентности
-     description: "Электронная книга",
+     description: "Футболка, размер M",
      test: true,                  // тестовый счёт, без настоящих денег
    });
 
