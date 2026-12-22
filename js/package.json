@@ -6,6 +6,7 @@
   "bugs": { "email": "support@oropay.app" },
   "author": "OroPay (https://oropay.app)",
   "homepage": "https://oropay.app/merchant/en",
+  "repository": { "type": "git", "url": "git+https://github.com/oropay-app/oropay-sdk.git", "directory": "js" },
   "keywords": [
     "oropay",
     "crypto",

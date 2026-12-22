@@ -41,7 +41,7 @@
 
 ### Где библиотека oropay
 
-В `examples.zip` файл `oropay.py` лежит рядом с `bot.py` — ничего ставить не нужно. В репозитории: `PYTHONPATH=../../python/src python bot.py` или `pip install -e ../../python`. Когда пакет появится в PyPI — `pip install oropay`.
+В [PyPI](https://pypi.org/project/oropay/): её ставит `pip install -r requirements.txt`. Исходники — в папке `python` [репозитория](https://github.com/oropay-app/oropay-sdk).
 
 ### Перед боем
 
@@ -72,4 +72,4 @@ An aiogram 3 bot that takes crypto: `/buy` → OroPay invoice → pay button →
 6. **Webhook** (automatic delivery): start a tunnel `cloudflared tunnel --url http://localhost:8080` (or ngrok), put the `https://…` URL into `PUBLIC_URL`, restart. It is sent with every invoice (`callbackUrl`) — nothing to configure in the dashboard.
 7. **Go live:** `OROPAY_TEST_MODE=0` — real payments; test payments are then ignored.
 
-Environment variables are listed in the table above. In `examples.zip`, `oropay.py` sits next to `bot.py`; in the repo use `PYTHONPATH=../../python/src`; once on PyPI — `pip install oropay`. Before production: store delivered orders in a database (unique by invoice code), keep keys on the server only.
+Environment variables are listed in the table above. The `oropay` library is installed from [PyPI](https://pypi.org/project/oropay/) by `requirements.txt`. Before production: store delivered orders in a database (unique by invoice code), keep keys on the server only.

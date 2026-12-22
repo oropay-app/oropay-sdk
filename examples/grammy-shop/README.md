@@ -27,7 +27,7 @@
 
 ### Где библиотека oropay
 
-В `examples.zip` зависимость указывает на приложенный архив `../oropay-0.2.0.tgz` — `npm install` поставит её сам. В репозитории — на `../../js` (сначала соберите: `cd ../../js && npm install && npm run build`). Когда пакет появится в npm — замените на `"oropay": "^0.2.0"`.
+`npm install` ставит её из [npm](https://www.npmjs.com/package/oropay). Исходники — в папке `js` [репозитория](https://github.com/oropay-app/oropay-sdk).
 
 ### Перед боем
 
@@ -49,4 +49,4 @@ A [grammY](https://grammy.dev) + TypeScript bot that takes crypto: `/buy` → Or
 4. For automatic delivery start a tunnel (`cloudflared tunnel --url http://localhost:8080`), set `PUBLIC_URL` to its `https://` URL, restart.
 5. Go live with `OROPAY_TEST_MODE=0` (test payments are then ignored).
 
-The buyer is encoded in `orderId` (`tg<chat_id>-<time>`) because invoices have no metadata field. In `examples.zip` the `oropay` dependency points to the bundled `../oropay-0.2.0.tgz`; in the repo — to `../../js` (build it first); once on npm — `"oropay": "^0.2.0"`. Before production, keep delivered orders in a database.
+The buyer is encoded in `orderId` (`tg<chat_id>-<time>`) because invoices have no metadata field. The `oropay` library is installed from [npm](https://www.npmjs.com/package/oropay). Before production, keep delivered orders in a database.

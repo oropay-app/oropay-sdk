@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "express": "^4.19.2",
-    "oropay": "file:../../js"
+    "oropay": "^0.2.0"
   },
   "engines": {
     "node": ">=20.6"

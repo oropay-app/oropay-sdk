@@ -37,7 +37,7 @@ curl -i http://localhost:8080/oropay/webhook -H 'Content-Type: application/json'
 
 ### Библиотеки
 
-В `examples.zip` библиотеки уже приложены: `oropay.py` лежит рядом с `bot.py`, а Node-примеры ставят `oropay` из `oropay-0.2.0.tgz` в корне архива. Когда пакеты появятся в npm и PyPI — `npm i oropay` / `pip install oropay`.
+Библиотека `oropay` ставится вместе с остальными зависимостями примера: Python — из [PyPI](https://pypi.org/project/oropay/), Node.js — из [npm](https://www.npmjs.com/package/oropay). Примерам на PHP она не нужна.
 
 ---
 
@@ -56,4 +56,4 @@ Common steps: create an app in the OroPay bot ("Shop") to get an **API key** and
 
 To test your webhook handler locally, sign a fake `invoice.paid` with the `openssl` snippet above (signature = HMAC-SHA256 of `timestamp + "\n" + body` with the webhook secret); expect `200`, and `401` with a wrong secret or a modified body.
 
-`examples.zip` already contains the libraries: `oropay.py` next to `bot.py`, and the Node examples install `oropay` from `oropay-0.2.0.tgz` at the archive root. Once published: `npm i oropay` / `pip install oropay`.
+The `oropay` library is installed with the other dependencies of each example: from [PyPI](https://pypi.org/project/oropay/) for Python and from [npm](https://www.npmjs.com/package/oropay) for Node.js. The PHP examples don't need it.

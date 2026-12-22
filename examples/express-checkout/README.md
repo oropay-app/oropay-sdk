@@ -28,7 +28,7 @@
 | `PUBLIC_URL` | нет | Публичный `https://` адрес сайта. Пусто — `http://localhost:3000` без вебхука и возврата |
 | `PORT` | нет | По умолчанию `3000` |
 
-Библиотека `oropay`: в `examples.zip` — приложенный `../oropay-0.2.0.tgz`, в репозитории — `../../js` (сначала `npm run build` там), после публикации — `npm i oropay`.
+Библиотеку `oropay` ставит `npm install` из [npm](https://www.npmjs.com/package/oropay).
 
 ---
 
