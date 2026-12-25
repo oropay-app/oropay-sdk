@@ -2,8 +2,8 @@
 /**
  * Plugin Name:          OroPay Crypto Payments for WooCommerce
  * Plugin URI:           https://oropay.app/merchant/en
- * Description:          Accept USDT, BTC, ETH, TON and other coins in WooCommerce. Buyers pay from any wallet or exchange, orders are marked as paid automatically.
- * Version:              1.0.0
+ * Description:          Accept USDT, USDC, ETH, TON and other coins in WooCommerce. Buyers pay from any wallet or exchange, orders are marked as paid automatically.
+ * Version:              1.0.1
  * Requires at least:    6.8
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OROPAY_WC_VERSION', '1.0.0' );
+define( 'OROPAY_WC_VERSION', '1.0.1' );
 define( 'OROPAY_WC_FILE', __FILE__ );
 
 // WooCommerce features this plugin works with: order tables (HPOS) and the block checkout.

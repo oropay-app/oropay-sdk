@@ -25,7 +25,7 @@ class OroPay_WC_Gateway extends WC_Payment_Gateway {
 	public function __construct() {
 		$this->id                   = self::ID;
 		$this->method_title         = __( 'OroPay — crypto payments', 'oropay-crypto-payments-for-woocommerce' );
-		$this->method_description   = __( 'Buyers pay in USDT, BTC, ETH, TON and other coins from any wallet or exchange. The money goes to your OroPay balance, and the order is marked as paid automatically.', 'oropay-crypto-payments-for-woocommerce' );
+		$this->method_description   = __( 'Buyers pay in USDT, USDC, ETH, TON and other coins from any wallet or exchange. The money goes to your OroPay balance, and the order is marked as paid automatically.', 'oropay-crypto-payments-for-woocommerce' );
 		$this->icon                 = plugins_url( 'assets/img/oropay.png', OROPAY_WC_FILE );
 		$this->has_fields           = false;
 		$this->supports             = array( 'products' );
@@ -49,7 +49,8 @@ class OroPay_WC_Gateway extends WC_Payment_Gateway {
 				'title'   => __( 'Enable', 'oropay-crypto-payments-for-woocommerce' ),
 				'type'    => 'checkbox',
 				'label'   => __( 'Show OroPay at checkout', 'oropay-crypto-payments-for-woocommerce' ),
-				'default' => 'no',
+				// On from the start: without a key, or for customers in test mode, is_available() hides the method anyway.
+				'default' => 'yes',
 			),
 			'api_key'        => array(
 				'title'             => __( 'API key', 'oropay-crypto-payments-for-woocommerce' ),
@@ -73,7 +74,7 @@ class OroPay_WC_Gateway extends WC_Payment_Gateway {
 				'title'       => __( 'Title', 'oropay-crypto-payments-for-woocommerce' ),
 				'type'        => 'text',
 				'description' => __( 'What the buyer sees in the list of payment methods.', 'oropay-crypto-payments-for-woocommerce' ),
-				'default'     => __( 'Crypto (USDT, BTC, ETH, TON)', 'oropay-crypto-payments-for-woocommerce' ),
+				'default'     => __( 'Crypto (USDT, USDC, ETH, TON)', 'oropay-crypto-payments-for-woocommerce' ),
 				'desc_tip'    => true,
 			),
 			'description'    => array(

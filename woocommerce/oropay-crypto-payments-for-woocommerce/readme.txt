@@ -1,14 +1,14 @@
 === OroPay Crypto Payments for WooCommerce ===
 Contributors: oropay
-Tags: crypto, usdt, bitcoin, payment gateway, woocommerce
+Tags: crypto, usdt, usdc, payment gateway, woocommerce
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Accept USDT, BTC, ETH, TON and other coins in WooCommerce. Buyers pay from any wallet or exchange, orders are marked as paid automatically.
+Accept USDT, USDC, ETH, TON and other coins in WooCommerce. Buyers pay from any wallet or exchange, orders are marked as paid automatically.
 
 == Description ==
 
@@ -22,7 +22,7 @@ This is the official plugin of [OroPay](https://oropay.app), a crypto payment se
 
 **What you get**
 
-* Coins: USDT (TRON, BNB Chain, Ethereum, TON), USDC, ETH, TON, TRX, BNB, LTC, SOL, and BTC for orders from about $70. The payment page always shows the current list.
+* Coins: USDT (TRON, BNB Chain, Ethereum, TON), USDC, ETH, TON, TRX, BNB and LTC. The payment page always shows the current list.
 * Prices stay in your shop currency: USD, EUR, RUB or UAH. The amount in crypto is calculated at the moment of payment.
 * Works with the block checkout and with the classic one, and with the new order tables (HPOS).
 * Test mode: go through the whole purchase without real money. While it is on, only shop managers see OroPay at checkout.
@@ -95,6 +95,10 @@ Open the order, choose "Check the payment in OroPay" in the order actions and ru
 3. Plugin settings.
 
 == Changelog ==
+
+= 1.0.1 =
+* The payment method is enabled from the start: paste the key, save, and make a test order.
+* The texts name only the coins that can be sent to an address.
 
 = 1.0.0 =
 * First version.

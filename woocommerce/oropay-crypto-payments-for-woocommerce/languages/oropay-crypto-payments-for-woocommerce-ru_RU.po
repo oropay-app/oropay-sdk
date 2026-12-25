@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: OroPay Crypto Payments for WooCommerce 1.0.0\n"
+"Project-Id-Version: OroPay Crypto Payments for WooCommerce 1.0.1\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -12,8 +12,8 @@ msgid "OroPay — crypto payments"
 msgstr "OroPay — оплата криптовалютой"
 
 #: includes/class-oropay-wc-gateway.php:28
-msgid "Buyers pay in USDT, BTC, ETH, TON and other coins from any wallet or exchange. The money goes to your OroPay balance, and the order is marked as paid automatically."
-msgstr "Покупатели платят в USDT, BTC, ETH, TON и других монетах с любого кошелька или биржи. Деньги приходят на ваш баланс OroPay, заказ отмечается оплаченным сам."
+msgid "Buyers pay in USDT, USDC, ETH, TON and other coins from any wallet or exchange. The money goes to your OroPay balance, and the order is marked as paid automatically."
+msgstr "Покупатели платят в USDT, USDC, ETH, TON и других монетах с любого кошелька или биржи. Деньги приходят на ваш баланс OroPay, заказ отмечается оплаченным сам."
 
 #: includes/class-oropay-wc-gateway.php:49
 msgid "Enable"
@@ -23,102 +23,102 @@ msgstr "Включить"
 msgid "Show OroPay at checkout"
 msgstr "Показывать OroPay при оформлении заказа"
 
-#: includes/class-oropay-wc-gateway.php:55
+#: includes/class-oropay-wc-gateway.php:56
 msgid "API key"
 msgstr "Ключ API"
 
-#: includes/class-oropay-wc-gateway.php:59
+#: includes/class-oropay-wc-gateway.php:60
 #, php-format
 msgid "Create a shop in OroPay and copy its API key (starts with cxc_). A new key can only create and read invoices, it cannot withdraw money. %s"
 msgstr "Создайте магазин в OroPay и скопируйте его ключ API (начинается с cxc_). Новый ключ умеет только выставлять и читать счета, вывести деньги им нельзя. %s"
 
-#: includes/class-oropay-wc-gateway.php:60
+#: includes/class-oropay-wc-gateway.php:61
 msgid "Get a key"
 msgstr "Получить ключ"
 
-#: includes/class-oropay-wc-gateway.php:66
+#: includes/class-oropay-wc-gateway.php:67
 msgid "Test mode"
 msgstr "Тестовый режим"
 
-#: includes/class-oropay-wc-gateway.php:68
+#: includes/class-oropay-wc-gateway.php:69
 msgid "Create test invoices, no real money"
 msgstr "Выставлять тестовые счета, без настоящих денег"
 
-#: includes/class-oropay-wc-gateway.php:69
+#: includes/class-oropay-wc-gateway.php:70
 msgid "While test mode is on, only shop managers see OroPay at checkout, so customers cannot get goods for a test payment."
 msgstr "Пока тестовый режим включён, OroPay при оформлении видят только управляющие магазином: покупатели не смогут получить товар за тестовую оплату."
 
-#: includes/class-oropay-wc-gateway.php:73
+#: includes/class-oropay-wc-gateway.php:74
 msgid "Title"
 msgstr "Название"
 
-#: includes/class-oropay-wc-gateway.php:75
+#: includes/class-oropay-wc-gateway.php:76
 msgid "What the buyer sees in the list of payment methods."
 msgstr "Что покупатель видит в списке способов оплаты."
 
-#: includes/class-oropay-wc-gateway.php:76
-msgid "Crypto (USDT, BTC, ETH, TON)"
-msgstr "Криптовалюта (USDT, BTC, ETH, TON)"
+#: includes/class-oropay-wc-gateway.php:77
+msgid "Crypto (USDT, USDC, ETH, TON)"
+msgstr "Криптовалюта (USDT, USDC, ETH, TON)"
 
-#: includes/class-oropay-wc-gateway.php:80
+#: includes/class-oropay-wc-gateway.php:81
 msgid "Description"
 msgstr "Описание"
 
-#: includes/class-oropay-wc-gateway.php:82
+#: includes/class-oropay-wc-gateway.php:83
 msgid "Text under the title at checkout."
 msgstr "Текст под названием при оформлении заказа."
 
-#: includes/class-oropay-wc-gateway.php:83
+#: includes/class-oropay-wc-gateway.php:84
 msgid "Pay from any crypto wallet or exchange. After you place the order, you will see the address, the exact amount and a QR code."
 msgstr "Оплатите с любого криптокошелька или биржи. После оформления заказа откроются адрес, точная сумма и QR-код."
 
-#: includes/class-oropay-wc-gateway.php:87
+#: includes/class-oropay-wc-gateway.php:88
 msgid "Ways to pay"
 msgstr "Способы оплаты"
 
-#: includes/class-oropay-wc-gateway.php:90
+#: includes/class-oropay-wc-gateway.php:91
 msgid "Any wallet or exchange, and OroPay in Telegram"
 msgstr "Любой кошелёк или биржа и OroPay в Telegram"
 
-#: includes/class-oropay-wc-gateway.php:91
+#: includes/class-oropay-wc-gateway.php:92
 msgid "Any wallet or exchange only"
 msgstr "Только любой кошелёк или биржа"
 
-#: includes/class-oropay-wc-gateway.php:96
+#: includes/class-oropay-wc-gateway.php:97
 msgid "Webhook secret (optional)"
 msgstr "Секрет вебхука (не обязательно)"
 
-#: includes/class-oropay-wc-gateway.php:98
+#: includes/class-oropay-wc-gateway.php:99
 msgid "Not required: the plugin asks OroPay about every payment itself and never trusts a notification alone. If you enter the secret, notifications without a valid signature are rejected right away."
 msgstr "Можно не заполнять: плагин сам спрашивает OroPay о каждой оплате и не верит одному уведомлению. Если вписать секрет, уведомления без верной подписи отклоняются сразу."
 
-#: includes/class-oropay-wc-gateway.php:103
+#: includes/class-oropay-wc-gateway.php:104
 msgid "Log"
 msgstr "Журнал"
 
-#: includes/class-oropay-wc-gateway.php:105
+#: includes/class-oropay-wc-gateway.php:106
 msgid "Write details to WooCommerce → Status → Logs"
 msgstr "Писать подробности в WooCommerce → Статус → Журналы"
 
-#: includes/class-oropay-wc-gateway.php:119
+#: includes/class-oropay-wc-gateway.php:120
 #, php-format
 msgid "OroPay does not support the currency of your shop (%1$s), so buyers will not see this payment method. Supported: %2$s."
 msgstr "OroPay не поддерживает валюту вашего магазина (%1$s), поэтому покупатели не увидят этот способ оплаты. Поддерживаются: %2$s."
 
-#: includes/class-oropay-wc-gateway.php:140
+#: includes/class-oropay-wc-gateway.php:141
 msgid "OroPay: the key works."
 msgstr "OroPay: ключ работает."
 
-#: includes/class-oropay-wc-gateway.php:142
+#: includes/class-oropay-wc-gateway.php:143
 msgid "OroPay did not accept the API key. Copy it again: the key is shown only once, when you create the shop or reissue the key."
 msgstr "OroPay не принял ключ API. Скопируйте его ещё раз: ключ показывается один раз — при создании магазина или перевыпуске ключа."
 
-#: includes/class-oropay-wc-gateway.php:147
+#: includes/class-oropay-wc-gateway.php:148
 #, php-format
 msgid "Could not reach OroPay to check the key: %s"
 msgstr "Не удалось связаться с OroPay, чтобы проверить ключ: %s"
 
-#: includes/class-oropay-wc-gateway.php:190
+#: includes/class-oropay-wc-gateway.php:191
 msgid "Crypto payment is temporarily unavailable. Please try again in a minute or choose another payment method."
 msgstr "Оплата криптовалютой временно недоступна. Попробуйте через минуту или выберите другой способ оплаты."
 

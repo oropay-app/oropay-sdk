@@ -13,7 +13,7 @@ npm i oropay
 ```
 
 No npm? Download a single file and put it next to your code:
-[`oropay.js`](https://oropay.app/merchant/sdk/oropay.js) (CommonJS) or [`oropay.mjs`](https://oropay.app/merchant/sdk/oropay.mjs) (ESM). No dependencies.
+[`oropay.cjs`](https://oropay.app/merchant/sdk/oropay.cjs) (CommonJS) or [`oropay.mjs`](https://oropay.app/merchant/sdk/oropay.mjs) (ESM). No dependencies.
 
 ## 10-minute quick start
 

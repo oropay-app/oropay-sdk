@@ -11,7 +11,7 @@ npm i oropay
 ```
 
 Без npm — скачайте один файл и положите рядом с кодом:
-[`oropay.js`](https://oropay.app/merchant/sdk/oropay.js) (CommonJS, `require("./oropay.js")`) или
+[`oropay.cjs`](https://oropay.app/merchant/sdk/oropay.cjs) (CommonJS, `require("./oropay.cjs")`) или
 [`oropay.mjs`](https://oropay.app/merchant/sdk/oropay.mjs) (ESM, `import ... from "./oropay.mjs"`). Зависимостей нет.
 
 ## Быстрый старт за 10 минут
