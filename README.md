@@ -15,6 +15,8 @@ const invoice = await oropay.createInvoice({ amount: "5.00", currency: "USD", or
 console.log(invoice.checkoutUrl); // open it and press "Pay (test)" — no real money moves
 ```
 
+**Need a whole shop, not just payments?** [telegram-shop-bot](https://github.com/oropay-app/telegram-shop-bot) is a ready-made Telegram bot built on this library: catalog, orders, delivery in the chat, payments in Stars and crypto.
+
 | Folder | What's inside |
 |---|---|
 | [`js/`](js) | npm package `oropay` |

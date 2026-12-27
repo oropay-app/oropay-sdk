@@ -13,6 +13,8 @@
 | [`express-checkout`](express-checkout) | Сайт: кнопка «Оплатить» → страница оплаты OroPay → возврат на сайт; вебхук отмечает заказ | Node.js 20.6+, Express |
 | [`php`](php) | `create-invoice.php` + `webhook.php` с проверкой подписи | PHP 7.4+, curl |
 
+Нужен готовый магазин, а не пример? Возьмите [telegram-shop-bot](https://github.com/oropay-app/telegram-shop-bot): каталог, заказы, выдача в чате, оплата звёздами и криптой.
+
 ### Общее для всех
 
 1. Бот OroPay → «Магазин» → создать приложение → **ключ API** (`cxc_…`) и **секрет вебхука**. Оба показываются один раз; храните их только на сервере.
@@ -51,6 +53,8 @@ Examples of accepting crypto with the [OroPay Merchant API](https://oropay.app/m
 | [`grammy-shop`](grammy-shop) | The same bot | Node.js 20.6+, grammY, TypeScript |
 | [`express-checkout`](express-checkout) | Website: "Pay" → OroPay checkout → back to the site; webhook marks the order paid | Node.js 20.6+, Express |
 | [`php`](php) | `create-invoice.php` + `webhook.php` with signature verification | PHP 7.4+, curl |
+
+Need a finished shop rather than an example? Take [telegram-shop-bot](https://github.com/oropay-app/telegram-shop-bot): catalog, orders, delivery in the chat, payments in Stars and crypto.
 
 Common steps: create an app in the OroPay bot ("Shop") to get an **API key** and a **webhook secret**; keep `OROPAY_TEST_MODE=1` while testing (pay with "Pay (test)" on the checkout page; webhooks carry `"test": true`), `0` to go live. Webhooks are only sent to public `https://` URLs — use a tunnel (`cloudflared tunnel --url http://localhost:8080`, `ngrok http 8080`) and set `PUBLIC_URL`; without it the examples poll the invoice status. Events may be redelivered — every example delivers once per invoice code.
 

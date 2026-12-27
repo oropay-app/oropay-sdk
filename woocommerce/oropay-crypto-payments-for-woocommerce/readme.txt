@@ -22,7 +22,7 @@ This is the official plugin of [OroPay](https://oropay.app), a crypto payment se
 
 **What you get**
 
-* Coins: USDT (TRON, BNB Chain, Ethereum, TON), USDC, ETH, TON, TRX, BNB and LTC. The payment page always shows the current list.
+* Coins: USDT (TRON, BNB Chain, Ethereum, TON), USDC, ETH, SOL, TON, TRX, BNB, LTC, and BTC for orders from about $70. The payment page always shows the current list.
 * Prices stay in your shop currency: USD, EUR, RUB or UAH. The amount in crypto is calculated at the moment of payment.
 * Works with the block checkout and with the classic one, and with the new order tables (HPOS).
 * Test mode: go through the whole purchase without real money. While it is on, only shop managers see OroPay at checkout.
