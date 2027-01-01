@@ -1,13 +1,13 @@
-/* OroPay in the block checkout: a title with an icon and a description. No build step. */
+/* CashTaco in the block checkout: a title with an icon and a description. No build step. */
 ( function () {
 	'use strict';
-	var data = window.wc.wcSettings.getSetting( 'oropay_data', null );
+	var data = window.wc.wcSettings.getSetting( 'cashtaco_data', null );
 	if ( ! data ) {
 		return;
 	}
 	var el = window.wp.element.createElement;
 	var decode = window.wp.htmlEntities.decodeEntities;
-	var title = decode( data.title || 'OroPay' );
+	var title = decode( data.title || 'Crypto' );
 
 	function Label( props ) {
 		var Text = props.components.PaymentMethodLabel;
@@ -24,7 +24,7 @@
 	}
 
 	window.wc.wcBlocksRegistry.registerPaymentMethod( {
-		name: 'oropay',
+		name: 'cashtaco',
 		label: el( Label ),
 		ariaLabel: title,
 		content: el( Content ),

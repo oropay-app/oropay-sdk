@@ -6,7 +6,7 @@
  * the OroPay API with the shop key. A notification, the return of the buyer and the scheduled
  * check are just reasons to ask.
  *
- * @package OroPay_WC
+ * @package CashTaco_WC
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,26 +14,26 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Links WooCommerce orders with OroPay invoices.
  */
-final class OroPay_WC_Orders {
+final class CashTaco_WC_Orders {
 
-	const META_TOKEN    = '_oropay_token';    // Random part of our order number, one per order.
-	const META_ATTEMPT  = '_oropay_attempt';  // Number of the invoice for this order.
-	const META_CURRENT  = '_oropay_code';     // Invoice the buyer was sent to last.
-	const META_INVOICES = '_oropay_invoices'; // code => what we asked for.
-	const META_HANDLED  = '_oropay_handled';  // Codes of paid invoices already applied to the order.
+	const META_TOKEN    = '_cashtaco_token';    // Random part of our order number, one per order.
+	const META_ATTEMPT  = '_cashtaco_attempt';  // Number of the invoice for this order.
+	const META_CURRENT  = '_cashtaco_code';     // Invoice the buyer was sent to last.
+	const META_INVOICES = '_cashtaco_invoices'; // code => what we asked for.
+	const META_HANDLED  = '_cashtaco_handled';  // Codes of paid invoices already applied to the order.
 
-	const CHECK_HOOK = 'oropay_wc_check_order';
+	const CHECK_HOOK = 'cashtaco_wc_check_order';
 
 	/**
 	 * Hooks.
 	 */
 	public static function init() {
-		add_action( 'woocommerce_api_oropay', array( __CLASS__, 'webhook' ) );
+		add_action( 'woocommerce_api_cashtaco', array( __CLASS__, 'webhook' ) );
 		add_action( self::CHECK_HOOK, array( __CLASS__, 'scheduled_check' ), 10, 2 );
 		add_action( 'template_redirect', array( __CLASS__, 'buyer_returned' ) );
 		add_filter( 'woocommerce_cancel_unpaid_order', array( __CLASS__, 'keep_while_invoice_lives' ), 10, 2 );
 		add_filter( 'woocommerce_order_actions', array( __CLASS__, 'add_order_action' ), 10, 2 );
-		add_action( 'woocommerce_order_action_oropay_check', array( __CLASS__, 'manual_check' ) );
+		add_action( 'woocommerce_order_action_cashtaco_check', array( __CLASS__, 'manual_check' ) );
 	}
 
 	/* ───────────── creating an invoice ───────────── */
@@ -42,10 +42,10 @@ final class OroPay_WC_Orders {
 	 * Returns the address to send the buyer to: the payment page, or the order if it is already paid.
 	 *
 	 * @param WC_Order          $order   Order.
-	 * @param OroPay_WC_Gateway $gateway Gateway.
+	 * @param CashTaco_WC_Gateway $gateway Gateway.
 	 * @return string|WP_Error
 	 */
-	public static function start_payment( WC_Order $order, OroPay_WC_Gateway $gateway ) {
+	public static function start_payment( WC_Order $order, CashTaco_WC_Gateway $gateway ) {
 		$asked = array(
 			'amount'   => self::amount( $order ),
 			'currency' => $order->get_currency(),
@@ -57,7 +57,7 @@ final class OroPay_WC_Orders {
 		if ( '' !== $code ) {
 			// The buyer came back to pay the same order: maybe it is paid already or the invoice still works.
 			$invoice = self::sync( $order, $code, $gateway );
-			if ( is_wp_error( $invoice ) && 'oropay_not_found' !== $invoice->get_error_code() ) {
+			if ( is_wp_error( $invoice ) && 'cashtaco_not_found' !== $invoice->get_error_code() ) {
 				return $invoice;
 			}
 			if ( ! is_wp_error( $invoice ) ) {
@@ -86,7 +86,7 @@ final class OroPay_WC_Orders {
 			$order->save();
 
 			$invoice = $gateway->api()->create_invoice( self::invoice_params( $order, $gateway, $asked, $token . '-' . $attempt ) );
-			if ( is_wp_error( $invoice ) && 'oropay_conflict' === $invoice->get_error_code() ) {
+			if ( is_wp_error( $invoice ) && 'cashtaco_conflict' === $invoice->get_error_code() ) {
 				++$attempt; // This number is taken by an expired invoice or by another amount.
 				continue;
 			}
@@ -96,7 +96,7 @@ final class OroPay_WC_Orders {
 			return $invoice;
 		}
 		if ( ! self::is_code( $invoice['code'] ) || (bool) $invoice['test'] !== $asked['test'] ) {
-			return new WP_Error( 'oropay_bad_answer', 'OroPay returned an unexpected invoice' );
+			return new WP_Error( 'cashtaco_bad_answer', 'OroPay returned an unexpected invoice' );
 		}
 
 		$all                     = self::invoices( $order );
@@ -107,16 +107,16 @@ final class OroPay_WC_Orders {
 		$order->add_order_note(
 			sprintf(
 				/* translators: 1: invoice code, 2: amount with currency */
-				__( 'OroPay: invoice %1$s for %2$s created.', 'oropay-crypto-payments-for-woocommerce' ),
+				__( 'CashTaco: invoice %1$s for %2$s created.', 'cashtaco-crypto-payments-for-woocommerce' ),
 				$invoice['code'],
 				$asked['amount'] . ' ' . $asked['currency']
-			) . ( $asked['test'] ? ' ' . __( 'TEST, no real money.', 'oropay-crypto-payments-for-woocommerce' ) : '' )
+			) . ( $asked['test'] ? ' ' . __( 'TEST, no real money.', 'cashtaco-crypto-payments-for-woocommerce' ) : '' )
 		);
 
 		// If a notification does not get through, the plugin asks by itself. An invoice lives for an hour,
 		// but a transfer sent in the last minutes is still accepted later.
 		foreach ( array( 10 * MINUTE_IN_SECONDS, 70 * MINUTE_IN_SECONDS, 3 * HOUR_IN_SECONDS, 12 * HOUR_IN_SECONDS ) as $delay ) {
-			as_schedule_single_action( time() + $delay, self::CHECK_HOOK, array( $order->get_id(), $invoice['code'] ), 'oropay' );
+			as_schedule_single_action( time() + $delay, self::CHECK_HOOK, array( $order->get_id(), $invoice['code'] ), 'cashtaco' );
 		}
 		return self::payment_page( $invoice );
 	}
@@ -125,18 +125,18 @@ final class OroPay_WC_Orders {
 	 * Request body for a new invoice. No personal data of the buyer is sent.
 	 *
 	 * @param WC_Order          $order   Order.
-	 * @param OroPay_WC_Gateway $gateway Gateway.
+	 * @param CashTaco_WC_Gateway $gateway Gateway.
 	 * @param array             $asked   Amount, currency and test flag.
 	 * @param string            $suffix  Token and attempt.
 	 * @return array
 	 */
-	private static function invoice_params( WC_Order $order, OroPay_WC_Gateway $gateway, array $asked, $suffix ) {
+	private static function invoice_params( WC_Order $order, CashTaco_WC_Gateway $gateway, array $asked, $suffix ) {
 		$params = $asked + array(
 			'orderId'          => 'wc-' . $order->get_id() . '-' . $suffix,
 			'description'      => self::cut(
 				sprintf(
 					/* translators: 1: order number, 2: name of the shop */
-					__( 'Order %1$s, %2$s', 'oropay-crypto-payments-for-woocommerce' ),
+					__( 'Order %1$s, %2$s', 'cashtaco-crypto-payments-for-woocommerce' ),
 					$order->get_order_number(),
 					wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES )
 				)
@@ -148,7 +148,7 @@ final class OroPay_WC_Orders {
 		}
 		// OroPay accepts only public https addresses. Without them the shop still learns about the payment from its own checks.
 		$return  = $gateway->get_return_url( $order );
-		$webhook = WC()->api_request_url( 'oropay' );
+		$webhook = WC()->api_request_url( 'cashtaco' );
 		if ( self::is_public( $return ) ) {
 			$params['returnUrl'] = $return;
 		}
@@ -161,7 +161,7 @@ final class OroPay_WC_Orders {
 	/* ───────────── learning about the payment ───────────── */
 
 	/**
-	 * Notification from OroPay (?wc-api=oropay). Used only as a hint which invoice to ask about.
+	 * Notification from OroPay (?wc-api=cashtaco). Used only as a hint which invoice to ask about.
 	 */
 	public static function webhook() {
 		$gateway = self::gateway();
@@ -205,15 +205,15 @@ final class OroPay_WC_Orders {
 		$order = wc_get_order( absint( get_query_var( 'order-received' ) ) );
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- A link from the payment page, protected by the order key.
 		$key = isset( $_GET['key'] ) ? sanitize_text_field( wp_unslash( $_GET['key'] ) ) : '';
-		if ( ! $order instanceof WC_Order || OroPay_WC_Gateway::ID !== $order->get_payment_method() || ! $order->key_is_valid( $key ) || $order->is_paid() ) {
+		if ( ! $order instanceof WC_Order || CashTaco_WC_Gateway::ID !== $order->get_payment_method() || ! $order->key_is_valid( $key ) || $order->is_paid() ) {
 			return;
 		}
 		$code = (string) $order->get_meta( self::META_CURRENT );
 		// Not more often than once in 5 seconds: the page can be reloaded endlessly.
-		if ( '' === $code || get_transient( 'oropay_asked_' . $code ) ) {
+		if ( '' === $code || get_transient( 'cashtaco_asked_' . $code ) ) {
 			return;
 		}
-		set_transient( 'oropay_asked_' . $code, 1, 5 );
+		set_transient( 'cashtaco_asked_' . $code, 1, 5 );
 		self::sync( $order, $code );
 	}
 
@@ -242,7 +242,7 @@ final class OroPay_WC_Orders {
 	 */
 	public static function add_order_action( $actions, $order = null ) {
 		if ( $order instanceof WC_Order && self::invoices( $order ) ) {
-			$actions['oropay_check'] = __( 'Check the payment in OroPay', 'oropay-crypto-payments-for-woocommerce' );
+			$actions['cashtaco_check'] = __( 'Check the payment in OroPay', 'cashtaco-crypto-payments-for-woocommerce' );
 		}
 		return $actions;
 	}
@@ -255,7 +255,7 @@ final class OroPay_WC_Orders {
 	public static function manual_check( $order ) {
 		foreach ( array_keys( self::invoices( $order ) ) as $code ) {
 			$invoice = self::sync( $order, $code );
-			$order->add_order_note( 'OroPay: ' . $code . ' — ' . ( is_wp_error( $invoice ) ? $invoice->get_error_message() : $invoice['status'] ) );
+			$order->add_order_note( 'CashTaco: ' . $code . ' — ' . ( is_wp_error( $invoice ) ? $invoice->get_error_message() : $invoice['status'] ) );
 		}
 	}
 
@@ -282,14 +282,14 @@ final class OroPay_WC_Orders {
 	 *
 	 * @param WC_Order               $order   Order.
 	 * @param string                 $code    Invoice code, one of the invoices of this order.
-	 * @param OroPay_WC_Gateway|null $gateway Gateway.
+	 * @param CashTaco_WC_Gateway|null $gateway Gateway.
 	 * @return array|WP_Error
 	 */
 	private static function sync( WC_Order $order, $code, $gateway = null ) {
 		$gateway = $gateway ? $gateway : self::gateway();
 		$all     = self::invoices( $order );
 		if ( ! $gateway || ! isset( $all[ $code ] ) ) {
-			return new WP_Error( 'oropay_not_found', 'unknown invoice ' . $code );
+			return new WP_Error( 'cashtaco_not_found', 'unknown invoice ' . $code );
 		}
 		$invoice = $gateway->api()->get_invoice( $code );
 		if ( is_wp_error( $invoice ) ) {
@@ -299,10 +299,10 @@ final class OroPay_WC_Orders {
 
 		$ours = 'wc-' . $order->get_id() . '-' . $order->get_meta( self::META_TOKEN ) . '-';
 		if ( $invoice['code'] !== $code || ! isset( $invoice['orderId'] ) || 0 !== strpos( (string) $invoice['orderId'], $ours ) ) {
-			return new WP_Error( 'oropay_bad_answer', 'invoice ' . $code . ' belongs to another order' );
+			return new WP_Error( 'cashtaco_bad_answer', 'invoice ' . $code . ' belongs to another order' );
 		}
 		if ( 'PAID' === $invoice['status'] && ! self::apply_payment( $order, $invoice, $all[ $code ] ) ) {
-			return new WP_Error( 'oropay_busy', 'the order is being updated by another request' );
+			return new WP_Error( 'cashtaco_busy', 'the order is being updated by another request' );
 		}
 		return $invoice;
 	}
@@ -342,7 +342,7 @@ final class OroPay_WC_Orders {
 				$order->add_order_note(
 					sprintf(
 						/* translators: 1: invoice code, 2: what was paid */
-						__( 'OroPay: one more payment for this order — invoice %1$s, %2$s. The order was already closed. Check it and return the money to the buyer if needed.', 'oropay-crypto-payments-for-woocommerce' ),
+						__( 'CashTaco: one more payment for this order — invoice %1$s, %2$s. The order was already closed. Check it and return the money to the buyer if needed.', 'cashtaco-crypto-payments-for-woocommerce' ),
 						$code,
 						$paid_with
 					)
@@ -353,7 +353,7 @@ final class OroPay_WC_Orders {
 					'on-hold',
 					sprintf(
 						/* translators: 1: invoice code, 2: what was paid */
-						__( 'OroPay: invoice %1$s is paid (%2$s), but the order has changed since then. Check the amount before shipping.', 'oropay-crypto-payments-for-woocommerce' ),
+						__( 'CashTaco: invoice %1$s is paid (%2$s), but the order has changed since then. Check the amount before shipping.', 'cashtaco-crypto-payments-for-woocommerce' ),
 						$code,
 						$paid_with
 					)
@@ -362,7 +362,7 @@ final class OroPay_WC_Orders {
 				$order->add_order_note(
 					sprintf(
 						/* translators: 1: invoice code, 2: what was paid */
-						__( 'OroPay: invoice %1$s is paid, %2$s.', 'oropay-crypto-payments-for-woocommerce' ),
+						__( 'CashTaco: invoice %1$s is paid, %2$s.', 'cashtaco-crypto-payments-for-woocommerce' ),
 						$code,
 						$paid_with
 					)
@@ -387,11 +387,11 @@ final class OroPay_WC_Orders {
 	 */
 	private static function paid_with( array $invoice ) {
 		if ( ! empty( $invoice['test'] ) ) {
-			return __( 'TEST payment, no real money', 'oropay-crypto-payments-for-woocommerce' );
+			return __( 'TEST payment, no real money', 'cashtaco-crypto-payments-for-woocommerce' );
 		}
 		if ( isset( $invoice['paidWith'] ) && 'stars' === $invoice['paidWith'] ) {
 			/* translators: %s: number of Telegram Stars */
-			return sprintf( __( '%s Telegram Stars, credited to your balance after the hold', 'oropay-crypto-payments-for-woocommerce' ), $invoice['paidAmount'] );
+			return sprintf( __( '%s Telegram Stars, credited to your balance after the hold', 'cashtaco-crypto-payments-for-woocommerce' ), $invoice['paidAmount'] );
 		}
 		return sanitize_text_field( $invoice['paidAmount'] . ' ' . $invoice['paidToken'] . ' (' . $invoice['paidChain'] . ')' );
 	}
@@ -406,7 +406,7 @@ final class OroPay_WC_Orders {
 	 */
 	private static function lock( $order_id ) {
 		global $wpdb;
-		$name = 'oropay_lock_' . $order_id;
+		$name = 'cashtaco_lock_' . $order_id;
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- add_option() is not atomic, a lock has to be.
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s AND CAST(option_value AS UNSIGNED) < %d", $name, time() - 60 ) );
 		$got = $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %d, 'off')", $name, time() ) );
@@ -422,7 +422,7 @@ final class OroPay_WC_Orders {
 	private static function unlock( $order_id ) {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- See lock().
-		$wpdb->delete( $wpdb->options, array( 'option_name' => 'oropay_lock_' . $order_id ) );
+		$wpdb->delete( $wpdb->options, array( 'option_name' => 'cashtaco_lock_' . $order_id ) );
 	}
 
 	/**
@@ -449,7 +449,7 @@ final class OroPay_WC_Orders {
 	 */
 	private static function payment_page( array $invoice ) {
 		$lang = in_array( substr( determine_locale(), 0, 2 ), array( 'ru', 'uk', 'be', 'kk' ), true ) ? 'ru' : 'en';
-		return add_query_arg( 'lang', $lang, OroPay_WC_API::host() . '/pay/' . rawurlencode( $invoice['code'] ) );
+		return add_query_arg( 'lang', $lang, CashTaco_WC_API::host() . '/pay/' . rawurlencode( $invoice['code'] ) );
 	}
 
 	/**
@@ -533,11 +533,11 @@ final class OroPay_WC_Orders {
 	/**
 	 * Our gateway with its settings.
 	 *
-	 * @return OroPay_WC_Gateway|null
+	 * @return CashTaco_WC_Gateway|null
 	 */
 	private static function gateway() {
 		$all = WC()->payment_gateways()->payment_gateways();
-		return isset( $all[ OroPay_WC_Gateway::ID ] ) ? $all[ OroPay_WC_Gateway::ID ] : null;
+		return isset( $all[ CashTaco_WC_Gateway::ID ] ) ? $all[ CashTaco_WC_Gateway::ID ] : null;
 	}
 
 	/**
@@ -564,6 +564,6 @@ final class OroPay_WC_Orders {
 		if ( 'debug' === $level && ( ! $gateway || 'yes' !== $gateway->get_option( 'debug' ) ) ) {
 			return;
 		}
-		wc_get_logger()->log( $level, $text, array( 'source' => 'oropay' ) );
+		wc_get_logger()->log( $level, $text, array( 'source' => 'cashtaco' ) );
 	}
 }

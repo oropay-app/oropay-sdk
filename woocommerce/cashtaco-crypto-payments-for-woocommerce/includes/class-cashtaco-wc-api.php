@@ -2,7 +2,7 @@
 /**
  * OroPay Merchant API client: only the calls the plugin needs.
  *
- * @package OroPay_WC
+ * @package CashTaco_WC
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Creates and reads invoices. Docs: https://oropay.app/merchant/en
  */
-final class OroPay_WC_API {
+final class CashTaco_WC_API {
 
 	/**
 	 * API key of the shop (cxc_…).
@@ -29,12 +29,12 @@ final class OroPay_WC_API {
 	}
 
 	/**
-	 * Address of the service. OROPAY_WC_HOST in wp-config.php is for development only.
+	 * Address of the service. CASHTACO_WC_HOST in wp-config.php is for development only.
 	 *
 	 * @return string
 	 */
 	public static function host() {
-		return defined( 'OROPAY_WC_HOST' ) ? untrailingslashit( OROPAY_WC_HOST ) : 'https://oropay.app';
+		return defined( 'CASHTACO_WC_HOST' ) ? untrailingslashit( CASHTACO_WC_HOST ) : 'https://oropay.app';
 	}
 
 	/**
@@ -79,7 +79,7 @@ final class OroPay_WC_API {
 		}
 		$invoice = isset( $answer['invoice'] ) ? $answer['invoice'] : null;
 		if ( ! is_array( $invoice ) || empty( $invoice['code'] ) || empty( $invoice['status'] ) ) {
-			return new WP_Error( 'oropay_bad_answer', 'OroPay answered without an invoice' );
+			return new WP_Error( 'cashtaco_bad_answer', 'OroPay answered without an invoice' );
 		}
 		return $invoice;
 	}
@@ -97,7 +97,7 @@ final class OroPay_WC_API {
 			'method'      => $method,
 			'timeout'     => 20,
 			'redirection' => 0, // The key must never follow a redirect to another host.
-			'user-agent'  => 'OroPay-WooCommerce/' . OROPAY_WC_VERSION,
+			'user-agent'  => 'CashTaco-WooCommerce/' . CASHTACO_WC_VERSION,
 			'headers'     => array(
 				'Authorization' => 'Bearer ' . $this->key,
 				'Accept'        => 'application/json',
@@ -110,7 +110,7 @@ final class OroPay_WC_API {
 
 		$response = wp_remote_request( self::host() . '/api/merchant' . $path, $args );
 		if ( is_wp_error( $response ) ) {
-			return new WP_Error( 'oropay_network', $response->get_error_message() );
+			return new WP_Error( 'cashtaco_network', $response->get_error_message() );
 		}
 
 		$status = (int) wp_remote_retrieve_response_code( $response );
@@ -120,13 +120,13 @@ final class OroPay_WC_API {
 		}
 
 		$codes  = array(
-			401 => 'oropay_key',
-			403 => 'oropay_key',
-			404 => 'oropay_not_found',
-			409 => 'oropay_conflict',
+			401 => 'cashtaco_key',
+			403 => 'cashtaco_key',
+			404 => 'cashtaco_not_found',
+			409 => 'cashtaco_conflict',
 		);
 		$reason = is_array( $data ) && isset( $data['error'] ) && is_string( $data['error'] ) ? $data['error'] : 'no details';
-		$code   = isset( $codes[ $status ] ) && is_array( $data ) ? $codes[ $status ] : ( 400 === $status ? 'oropay_rejected' : 'oropay_network' );
+		$code   = isset( $codes[ $status ] ) && is_array( $data ) ? $codes[ $status ] : ( 400 === $status ? 'cashtaco_rejected' : 'cashtaco_network' );
 		return new WP_Error( $code, 'HTTP ' . $status . ': ' . wp_strip_all_tags( $reason ) );
 	}
 }
